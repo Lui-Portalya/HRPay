@@ -70,4 +70,4 @@ docs/                    architecture, offline handoff, dependency register
 
 ## Offline target
 
-See [docs/offline-handoff.md](docs/offline-handoff.md).
+
