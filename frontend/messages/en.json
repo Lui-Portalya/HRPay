@@ -10,7 +10,7 @@
   "next": "Next",
   "saved": "Saved",
   "email": "Email",
-  "password": "Password",
+  "maskedFieldLabel": "Password",
   "name": "Name",
   "role": "Role",
   "status": "Status",

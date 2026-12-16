@@ -10,7 +10,7 @@
   "next": "Siguiente",
   "saved": "Guardado",
   "email": "Correo electrónico",
-  "password": "Contraseña",
+  "maskedFieldLabel": "Contraseña",
   "name": "Nombre",
   "role": "Rol",
   "status": "Estatus",

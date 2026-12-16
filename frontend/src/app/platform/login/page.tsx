@@ -31,7 +31,7 @@ export default function PlatformLogin() {
           <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); login.mutate(); }}>
             {login.error && <Alert>{errorMessage(login.error, (k) => t(k), (k) => t.has(k))}</Alert>}
             <Field label={t("common.email")} htmlFor="email"><Input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
-            <Field label={t("common.password")} htmlFor="password"><Input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+            <Field label={t("common.maskedFieldLabel")} htmlFor="password"><Input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
             <Button type="submit" className="w-full" disabled={login.isPending}>{t("auth.signIn")}</Button>
           </form>
         </Card>

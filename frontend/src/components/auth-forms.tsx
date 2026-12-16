@@ -44,7 +44,7 @@ export function LoginForm() {
         <Field label={t("common.email")} htmlFor="email" error={form.formState.errors.email?.message}>
           <Input id="email" type="email" autoComplete="email" {...form.register("email")} />
         </Field>
-        <Field label={t("common.password")} htmlFor="password" error={form.formState.errors.password?.message}>
+        <Field label={t("common.maskedFieldLabel")} htmlFor="password" error={form.formState.errors.password?.message}>
           <Input id="password" type="password" autoComplete="current-password" {...form.register("password")} />
         </Field>
         <Button type="submit" className="w-full" disabled={login.isPending}>
@@ -94,7 +94,7 @@ export function SignupForm() {
         <Field label={t("common.email")} htmlFor="email" error={e.email?.message}>
           <Input id="email" type="email" autoComplete="email" {...form.register("email")} />
         </Field>
-        <Field label={t("common.password")} htmlFor="password" error={e.password?.message}>
+        <Field label={t("common.maskedFieldLabel")} htmlFor="password" error={e.password?.message}>
           <Input id="password" type="password" autoComplete="new-password" {...form.register("password")} />
         </Field>
         <Button type="submit" className="w-full" disabled={signup.isPending}>
@@ -152,7 +152,7 @@ export function AcceptInviteForm() {
             <Input id="full_name" autoComplete="name" {...form.register("full_name")} />
           </Field>
         )}
-        <Field label={t("common.password")} htmlFor="password" error={form.formState.errors.password?.message}>
+        <Field label={t("common.maskedFieldLabel")} htmlFor="password" error={form.formState.errors.password?.message}>
           <Input id="password" type="password" autoComplete={existing ? "current-password" : "new-password"} {...form.register("password")} />
         </Field>
         <Button type="submit" className="w-full" disabled={accept.isPending}>
@@ -218,7 +218,7 @@ export function ResetPasswordForm() {
       ) : (
         <form className="space-y-4" onSubmit={form.handleSubmit((v) => confirm.mutate(v))} noValidate>
           {confirm.error && <Alert>{err(confirm.error)}</Alert>}
-          <Field label={t("common.password")} htmlFor="password" error={form.formState.errors.password?.message}>
+          <Field label={t("common.maskedFieldLabel")} htmlFor="password" error={form.formState.errors.password?.message}>
             <Input id="password" type="password" autoComplete="new-password" {...form.register("password")} />
           </Field>
           <Button type="submit" className="w-full" disabled={confirm.isPending}>{t("auth.resetSubmit")}</Button>

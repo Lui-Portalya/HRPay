@@ -30,7 +30,9 @@ python3.12 -c 'import sqlite3;print("  OK   python sqlite", sqlite3.sqlite_versi
 if command -v pg_ctl >/dev/null || command -v postgres >/dev/null; then ok "PostgreSQL binaries present"; else warn "PostgreSQL not found (only needed for pg-test / production)"; fi
 
 echo "== Ports"
-for p in 3000 3100 8000 8100; do
+web_ports="3000 3100"  # dev, e2e
+api_ports="8000 8100"  # dev, e2e
+for p in $web_ports $api_ports; do
   if (command -v lsof >/dev/null && lsof -iTCP:$p -sTCP:LISTEN >/dev/null 2>&1); then warn "port $p already in use"; else ok "port $p free"; fi
 done
 
